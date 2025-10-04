@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ service }} - Présence</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Service : {{ service }}</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <h4>Remplir le planning (3 jours)</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Jour</th>
+                    <th>Nuit</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i, day in enumerate(days) %}
+                <tr>
+                    <td><input type="text" name="date_{{ i }}" value="{{ day }}" class="form-control" readonly></td>
+                    <td><input type="text" name="jour_{{ i }}" class="form-control"></td>
+                    <td><input type="text" name="nuit_{{ i }}" class="form-control"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <button type="submit" name="save_planning" class="btn btn-primary btn-lg" style="font-size:22px;">Enregistrer Planning</button>
+    </form>
+
+    <hr>
+    <h4>Vérification Présence</h4>
+    <form method="POST">
+        <p>Infirmier prévu aujourd'hui : <strong>{{ infirmier_prevu }}</strong></p>
+        <div class="form-check">
+            <input type="checkbox" name="statut" value="Présent" class="form-check-input"> Présent
+            <input type="checkbox" name="statut" value="Retard" class="form-check-input ms-3"> Retard
+            <input type="checkbox" name="statut" value="Absent" class="form-check-input ms-3"> Absent
+            <input type="checkbox" name="statut" value="Arranger" class="form-check-input ms-3"> Arranger
+        </div>
+        <div class="mt-2">
+            <input type="text" name="remplacant" placeholder="Remplaçant si différent" class="form-control w-50">
+        </div>
+        <button type="submit" name="save_verif" class="btn btn-success btn-lg mt-3" style="font-size:22px;">Enregistrer Vérification</button>
+    </form>
+
+    <div class="mt-4 text-center">
+        <a href="{{ url_for('presence') }}" class="btn btn-secondary btn-lg" style="width:200px; font-size:22px;">Retour</a>
+    </div>
+</div>
+</body>
+</html>

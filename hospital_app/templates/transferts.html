@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Transferts - Hôpital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-image: url('{{ url_for("static", filename="amb.png") }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 50px;
+        }
+        .btn-lg {
+            font-size: 22px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2 class="mb-4 text-center">Gestion des Transferts</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Date :</label>
+                <input type="text" name="date" class="form-control" value="{{ date }}">
+            </div>
+            <div class="col-md-4">
+                <label>Heure :</label>
+                <input type="text" name="heure" class="form-control" value="{{ time }}">
+            </div>
+            <div class="col-md-4">
+                <label>Nom de l'ambulancier :</label>
+                <select name="ambulancier" class="form-control">
+                    <option value="" selected>-- Sélectionnez --</option>
+                    <option>Yassir Ben Alla</option>
+                    <option>Talibi Med</option>
+                    <option>Lghali Sbaai</option>
+                    <option>Ben Ayad Med</option>
+                    <option>Amrmach Said</option>
+                    <option>Younes Ait Ali</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Destination :</label>
+                <select name="destination" class="form-control">
+                    <option value="" selected>-- Sélectionnez --</option>
+                    <option>CHR Agadir</option>
+                    <option>CHU Marrakech</option>
+                    <option>CRTS</option>
+                    <option>Transport de produits pharmaceutiques</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label>Type de véhicule :</label>
+                <select name="vehicule" class="form-control">
+                    <option value="" selected>-- Sélectionnez --</option>
+                    <option>Fiat</option>
+                    <option>Citroen</option>
+                    <option>Hyundai</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label>Carburant :</label>
+                <input type="text" name="carburant" class="form-control">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label>Nom du patient :</label>
+            <input type="text" name="patient" class="form-control">
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg">Enregistrer</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg">Retour</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

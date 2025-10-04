@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Vérifier Présence - {{ service }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .btn-lg-custom { font-size: 22px; padding: 12px 20px; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Vérifier Présence - {{ service }}</h2>
+        <p>Infirmier prévu : {{ infirmier_prevu }}</p>
+        <form method="post">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="statut" value="Présent" id="present">
+                <label class="form-check-label" for="present">Présent</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="statut" value="Retard" id="retard">
+                <label class="form-check-label" for="retard">Retard</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="statut" value="Absent" id="absent">
+                <label class="form-check-label" for="absent">Absent</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="statut" value="Arranger" id="arranger">
+                <label class="form-check-label" for="arranger">Arranger</label>
+            </div>
+            <div class="mb-3 mt-3">
+                <label>Remplaçant :</label>
+                <input type="text" name="remplacant" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-success btn-lg-custom">Enregistrer</button>
+            <a href="{{ url_for('presence') }}" class="btn btn-secondary btn-lg-custom">Retour</a>
+        </form>
+    </div>
+</body>
+</html>
